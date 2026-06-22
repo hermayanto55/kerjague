@@ -1,1 +1,697 @@
-cek
+<!-- ============================================================
+     PRASASTI v2.0 — Frontend Blogger
+     Portal Ragam Sistem Aplikasi dan Informasi Terintegrasi
+     KPU Kabupaten Tanjung Jabung Timur
+  ============================================================
+  CARA PASANG DI BLOGGER:
+  1. Dashboard Blogger → Tata Letak → Tambah Gadget → HTML/JavaScript
+  2. Paste seluruh kode ini, klik Simpan.
+  3. Isi GAS_WEB_APP_URL dengan URL Web App GAS Anda.
+  4. Ganti ADMIN_TOKEN, ADMIN_PASSWORD, ACCESS_PASSWORD sesuai kebutuhan.
+  5. Akses panel admin: tambahkan #admin di URL blog.
+  ============================================================ -->
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<script src="https://unpkg.com/lucide@latest"></script>
+
+<style>
+:root{--maroon:#8B0000;--maroon2:#4A0000;--gold:#FDB813;--soft:#FFF4CC;--text:#334155;--muted:#64748b;--line:#e5e7eb;--bg:#fafafa}
+*{box-sizing:border-box}
+.pras-wrap{font-family:'Plus Jakarta Sans',sans-serif;background:var(--bg);color:var(--text);min-height:100vh;width:100%;overflow-x:hidden}
+.pras-cont{width:min(1180px,100%);margin:0 auto;padding:0 clamp(14px,3vw,24px)}
+.pras-header{position:sticky;top:0;z-index:999;background:rgba(255,255,255,.97);border-bottom:1px solid var(--line);box-shadow:0 2px 14px rgba(0,0,0,.05);backdrop-filter:blur(12px)}
+.pras-nav{display:flex;align-items:center;justify-content:center;padding:12px 0;gap:12px}
+.pras-brand{display:flex;align-items:center;gap:12px;border:0;background:none;cursor:pointer;text-align:left;min-width:0;flex:1}
+.pras-brand img{width:46px;height:46px;object-fit:contain;flex:0 0 auto}
+.pras-brand h1{margin:0;font-size:clamp(10px,1.8vw,12px);line-height:1.25;font-weight:900;color:var(--maroon);letter-spacing:.07em;text-transform:uppercase}
+.pras-brand p{margin:2px 0 0;font-size:10px;color:var(--muted);font-weight:700}
+.pras-btn{border:0;cursor:pointer;border-radius:999px;padding:11px 15px;font-size:10px;font-weight:900;letter-spacing:.1em;text-transform:uppercase;display:inline-flex;align-items:center;justify-content:center;gap:7px;transition:.2s ease;text-decoration:none!important;white-space:nowrap}
+.btn-maroon{background:var(--maroon);color:#fff}.btn-maroon:hover{background:var(--gold);color:var(--maroon)}
+.btn-gold{background:var(--gold);color:var(--maroon)}.btn-gold:hover{background:var(--maroon);color:#fff}
+.btn-outline{background:#fff;color:var(--maroon);border:1px solid var(--maroon)}.btn-light{background:#f1f5f9;color:#475569}
+.hidden{display:none!important}
+
+/* ---- HERO ---- */
+.pras-hero{position:relative;overflow:hidden;text-align:center;color:#fff;padding:clamp(52px,8vw,80px) 16px;background:radial-gradient(circle at top right,rgba(253,184,19,.35),transparent 34%),linear-gradient(135deg,var(--maroon),var(--maroon2))}
+.pras-hero:before{content:"";position:absolute;inset:0;opacity:.18;background-image:radial-gradient(var(--gold) 1.4px,transparent 1.4px);background-size:30px 30px}
+.pras-hero-inner{position:relative;z-index:1;max-width:860px;margin:0 auto}
+.pras-badge{display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,.10);border:1px solid rgba(255,255,255,.20);padding:9px 14px;border-radius:999px;margin-bottom:18px;font-size:clamp(9px,2vw,11px);font-weight:900;letter-spacing:.12em;text-transform:uppercase}
+.pras-hero h2{margin:0 0 9px;font-size:clamp(42px,10vw,82px);line-height:.95;font-weight:900;letter-spacing:-.06em}
+.pras-hero .long-name{margin:0 0 8px;font-size:clamp(13px,2.8vw,16px);font-weight:800;color:var(--gold);line-height:1.4}
+.pras-hero .tagline{margin:0 0 28px;font-size:clamp(12px,2.5vw,14px);font-weight:600;opacity:.92;font-style:italic;line-height:1.5}
+.pras-search{max-width:620px;margin:0 auto 20px;position:relative}
+.pras-search i{position:absolute;left:17px;top:50%;transform:translateY(-50%);color:rgba(139,0,0,.65);width:18px;height:18px}
+.pras-search input{width:100%;border:0;outline:none;border-radius:20px;padding:16px 18px 16px 50px;font-size:14px;color:var(--maroon);font-weight:800;box-shadow:0 20px 45px rgba(0,0,0,.22)}
+.pras-cats{display:flex;justify-content:center;gap:8px;flex-wrap:wrap}
+.pras-cat{border:0;border-radius:14px;padding:10px 16px;font-size:10px;font-weight:900;letter-spacing:.1em;text-transform:uppercase;cursor:pointer;color:#fff;background:rgba(255,255,255,.12);transition:.2s}
+.pras-cat.active{background:var(--gold);color:var(--maroon);box-shadow:0 12px 25px rgba(0,0,0,.15)}
+
+/* ---- CARDS ---- */
+.pras-main{padding:42px 0 56px}
+.pras-heading{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;margin-bottom:28px;flex-wrap:wrap}
+.pras-heading h3{margin:0;color:var(--maroon);font-size:clamp(24px,4vw,30px);font-weight:900;letter-spacing:-.03em}
+.pras-heading p{margin:4px 0 0;color:var(--muted);font-size:14px}
+.pras-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:20px}
+.pras-card{background:#fff;border:1px solid rgba(0,0,0,.06);border-radius:28px;padding:24px;box-shadow:0 12px 30px -14px rgba(0,0,0,.24);transition:.22s ease;display:flex;flex-direction:column;min-height:255px}
+.pras-card:hover{transform:translateY(-5px);box-shadow:0 20px 40px -18px rgba(139,0,0,.35)}
+.pras-icon{width:58px;height:58px;border-radius:18px;background:var(--soft);display:flex;align-items:center;justify-content:center;margin-bottom:18px;overflow:hidden;padding:8px}
+.pras-icon img{width:100%;height:100%;object-fit:contain}
+.pras-labels{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
+.pras-label{display:inline-flex;align-items:center;gap:4px;background:rgba(139,0,0,.08);color:var(--maroon);border-radius:9px;padding:5px 8px;font-size:9px;font-weight:900;text-transform:uppercase;letter-spacing:.08em}
+.pras-label i{width:11px;height:11px}
+.pras-status{display:inline-block;border-radius:9px;padding:5px 8px;font-size:9px;font-weight:900;text-transform:uppercase;letter-spacing:.08em}
+.status-aktif{background:#dcfce7;color:#166534}.status-nonaktif{background:#fee2e2;color:#991b1b}
+.pras-card h4{margin:0 0 8px;color:#111827;font-size:17px;font-weight:900;line-height:1.3}
+.pras-card p{margin:0 0 18px;color:#64748b;font-size:12px;line-height:1.6;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.open-btn{margin-top:auto;width:100%;border:0;background:var(--maroon);color:#fff;border-radius:14px;padding:13px 14px;font-size:10px;font-weight:900;text-transform:uppercase;letter-spacing:.12em;cursor:pointer;transition:.2s}
+.open-btn:hover{background:var(--gold);color:var(--maroon)}.open-btn.disabled{background:#e5e7eb;color:#6b7280;cursor:not-allowed}
+.pras-empty{text-align:center;padding:70px 16px;color:#64748b}.pras-empty h4{color:var(--maroon);margin:0 0 6px;font-weight:900}
+
+/* ---- LOADING SPINNER ---- */
+.pras-loading{text-align:center;padding:60px 16px;color:var(--muted)}
+.pras-spinner{width:42px;height:42px;border:4px solid var(--line);border-top-color:var(--maroon);border-radius:50%;animation:spin .75s linear infinite;margin:0 auto 16px}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+/* ---- STATS BAR ---- */
+.pras-stats{display:flex;gap:20px;flex-wrap:wrap;margin-bottom:28px}
+.pras-stat{background:#fff;border:1px solid var(--line);border-radius:18px;padding:14px 20px;display:flex;flex-direction:column;gap:4px;min-width:110px;box-shadow:0 6px 18px rgba(0,0,0,.04)}
+.pras-stat span{font-size:24px;font-weight:900;color:var(--maroon)}
+.pras-stat small{font-size:10px;text-transform:uppercase;letter-spacing:.1em;color:var(--muted);font-weight:700}
+
+/* ---- ADMIN ---- */
+.pras-admin{display:none;background:#f8fafc;min-height:70vh;padding:30px 0}
+.admin-actions{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}
+.admin-tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}
+.admin-tab{border:1px solid var(--line);background:#fff;color:var(--maroon);padding:11px 15px;border-radius:14px;font-size:10px;font-weight:900;text-transform:uppercase;letter-spacing:.09em;cursor:pointer;transition:.2s}
+.admin-tab.active{background:var(--maroon);color:#fff;border-color:var(--maroon)}
+.admin-panel{display:none}.admin-panel.active{display:block}
+.pras-table-wrap{background:#fff;border:1px solid #e5e7eb;border-radius:28px;overflow:auto;box-shadow:0 10px 26px rgba(0,0,0,.04)}
+.pras-table{width:100%;border-collapse:collapse;font-size:13px;min-width:980px}
+.pras-table th{background:var(--maroon);color:#fff;text-align:left;padding:15px;font-size:11px;text-transform:uppercase;letter-spacing:.12em}
+.pras-table td{border-bottom:1px solid #f1f5f9;padding:14px;vertical-align:top}.pras-table .name{font-weight:900;color:var(--maroon)}
+.small-btn{border:0;border-radius:12px;padding:9px 11px;font-size:10px;font-weight:900;text-transform:uppercase;cursor:pointer;transition:.2s}.edit{background:var(--soft);color:var(--maroon)}.delete{background:#fee2e2;color:#991b1b}
+.small-btn:hover.edit{background:var(--gold)}.small-btn:hover.delete{background:#fca5a5}
+.profile-card{background:#fff;border:1px solid var(--line);border-radius:28px;padding:22px;box-shadow:0 10px 26px rgba(0,0,0,.04)}
+.profile-grid{display:grid;grid-template-columns:150px 1fr;gap:18px;align-items:start}
+.profile-preview{border:1px solid var(--line);border-radius:22px;padding:16px;text-align:center;background:#fff}
+.profile-preview img{width:92px;height:92px;object-fit:contain;margin:auto;display:block}
+.profile-preview b{display:block;margin-top:10px;font-size:12px;color:var(--maroon)}
+
+/* ---- FOOTER ---- */
+.pras-footer{background:var(--maroon);color:#fff;text-align:center;padding:56px 16px 40px}
+.pras-footer img{width:56px;height:56px;object-fit:contain;background:#fff;border-radius:18px;padding:8px;margin-bottom:18px}
+.pras-footer h3{margin:0 0 12px;font-size:20px;font-weight:900;text-transform:uppercase}.pras-footer p{max-width:720px;margin:0 auto 22px;color:rgba(255,255,255,.88);font-size:13px;line-height:1.7}
+.pras-line{width:70px;height:2px;background:var(--gold);border-radius:99px;margin:0 auto 22px}.pras-copy{font-size:10px;color:var(--gold);font-weight:900;text-transform:uppercase;letter-spacing:.12em}
+
+/* ---- MODALS ---- */
+.pras-modal{position:fixed;inset:0;z-index:99999;background:rgba(0,0,0,.62);display:none;align-items:center;justify-content:center;padding:16px;backdrop-filter:blur(7px);overflow:auto}
+.pras-modal.active{display:flex}
+.pras-box{width:100%;max-width:560px;background:#fff;border-radius:28px;padding:26px;box-shadow:0 35px 90px rgba(0,0,0,.32);max-height:92vh;overflow:auto}
+.pras-box h3{margin:0;color:var(--maroon);font-size:22px;font-weight:900}.pras-box p{margin:5px 0 18px;color:#64748b;font-size:12px;line-height:1.6}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.pras-label-form{display:block;font-size:10px;font-weight:900;text-transform:uppercase;letter-spacing:.1em;color:var(--muted);margin-bottom:4px}
+.input,.select,.textarea{width:100%;border:1px solid var(--line);outline:none;background:#f8fafc;border-radius:15px;padding:14px;font-family:inherit;font-size:13px;margin-bottom:10px;transition:.2s}
+.textarea{min-height:92px;resize:vertical}.input:focus,.select:focus,.textarea:focus{box-shadow:0 0 0 2px var(--gold);border-color:var(--gold);background:#fff}
+.modal-actions{display:flex;gap:8px;flex-wrap:wrap}.modal-actions button{flex:1;min-width:120px;border:0;border-radius:15px;padding:14px;font-size:11px;font-weight:900;text-transform:uppercase;cursor:pointer;transition:.2s}
+.access-note{background:var(--soft);color:var(--maroon);font-size:11px;font-weight:800;border-radius:14px;padding:11px 13px;margin-bottom:12px;line-height:1.5}
+.admin-link-note{font-size:11px;color:#64748b;margin-top:10px;text-align:center}
+.toast{position:fixed;bottom:24px;right:24px;z-index:999999;background:var(--maroon);color:#fff;padding:14px 20px;border-radius:16px;font-size:12px;font-weight:800;box-shadow:0 20px 40px rgba(0,0,0,.3);opacity:0;transform:translateY(10px);transition:.3s;pointer-events:none}
+.toast.show{opacity:1;transform:translateY(0)}
+.toast.success{background:#166534}.toast.error{background:#991b1b}
+
+@media(max-width:760px){
+  .pras-brand p{display:none}
+  .pras-cats{justify-content:flex-start;overflow-x:auto;flex-wrap:nowrap;padding-bottom:4px}
+  .pras-cat{flex:0 0 auto}
+  .pras-heading{align-items:flex-start}
+  .profile-grid{grid-template-columns:1fr}
+  .modal-actions{flex-direction:column}
+  .pras-stats{gap:10px}
+  .pras-stat{min-width:90px;padding:12px 14px}
+}
+@media(max-width:480px){
+  .pras-cont{padding:0 12px}
+  .pras-hero{padding:48px 12px}
+  .pras-grid{grid-template-columns:1fr;gap:14px}
+  .pras-card{border-radius:22px;padding:20px;min-height:230px}
+  .form-grid{grid-template-columns:1fr}
+  .pras-box{padding:20px;border-radius:22px}
+  .pras-footer h3{font-size:16px}
+}
+</style>
+
+<!-- ===== MARKUP ===== -->
+<div class="pras-wrap">
+
+<header class="pras-header">
+  <div class="pras-cont">
+    <div class="pras-nav">
+      <button class="pras-brand" onclick="PRS.showPublic()">
+        <img id="prs-brand-logo" src="https://jdih.kpu.go.id/assets/img/logo-background-kpu.png" alt="Logo">
+        <div>
+          <h1 id="prs-brand-name">KPU Kabupaten<br>Tanjung Jabung Timur</h1>
+          <p>Portal Informasi Satu Akses Terintegrasi</p>
+        </div>
+      </button>
+    </div>
+  </div>
+</header>
+
+<!-- PUBLIC VIEW -->
+<section id="prs-public">
+  <section class="pras-hero">
+    <div class="pras-hero-inner">
+      <div class="pras-badge"><i data-lucide="sparkles"></i>Portal Integrasi Informasi Digital</div>
+      <h2>PRASASTI</h2>
+      <p class="long-name">Portal Ragam Sistem Aplikasi dan Informasi Terintegrasi</p>
+      <p class="tagline">"Satu Klik untuk Demokrasi, Satu Pintu untuk Melayani"</p>
+      <div class="pras-search">
+        <i data-lucide="search"></i>
+        <input id="prs-search" type="text" placeholder="Cari layanan, aplikasi, media sosial, atau informasi..." oninput="PRS.renderApps()">
+      </div>
+      <div id="prs-cats" class="pras-cats"></div>
+    </div>
+  </section>
+
+  <main class="pras-main">
+    <div class="pras-cont">
+      <!-- Stats Bar -->
+      <div class="pras-stats" id="prs-stats"></div>
+
+      <div class="pras-heading">
+        <div>
+          <h3>Daftar Layanan</h3>
+          <p id="prs-count">Memuat layanan...</p>
+        </div>
+        <button class="pras-btn btn-gold" onclick="PRS.resetSearch()"><i data-lucide="refresh-cw" style="width:14px;height:14px"></i> Reset</button>
+      </div>
+
+      <div id="prs-loading" class="pras-loading">
+        <div class="pras-spinner"></div>
+        <p>Menghubungi backend...</p>
+      </div>
+      <div id="prs-grid" class="pras-grid hidden"></div>
+      <div id="prs-empty" class="pras-empty hidden">
+        <h4>Layanan tidak ditemukan</h4>
+        <p>Coba gunakan kata kunci atau kategori lain.</p>
+      </div>
+    </div>
+  </main>
+</section>
+
+<!-- ADMIN PANEL -->
+<section id="prs-admin" class="pras-admin">
+  <div class="pras-cont">
+    <div class="pras-heading">
+      <div><h3>Dashboard Admin</h3><p>Kelola layanan dan profil satker PRASASTI.</p></div>
+    </div>
+    <div class="admin-actions">
+      <button class="pras-btn btn-gold" onclick="PRS.openModal()"><i data-lucide="plus" style="width:14px;height:14px"></i> Tambah Layanan</button>
+      <button class="pras-btn btn-outline" onclick="PRS.adminLogout()"><i data-lucide="log-out" style="width:14px;height:14px"></i> Keluar</button>
+      <button class="pras-btn btn-maroon" onclick="PRS.showPublic()"><i data-lucide="eye" style="width:14px;height:14px"></i> Lihat Portal</button>
+    </div>
+    <div class="admin-tabs">
+      <button id="tab-layanan" class="admin-tab active" onclick="PRS.showAdminTab('layanan')">Data Layanan</button>
+      <button id="tab-profil" class="admin-tab" onclick="PRS.showAdminTab('profil')">Pengaturan Profil</button>
+    </div>
+    <div id="panel-layanan" class="admin-panel active">
+      <div class="pras-table-wrap">
+        <table class="pras-table">
+          <thead><tr><th>Nama</th><th>Kategori</th><th>Status</th><th>Logo URL</th><th>URL Layanan</th><th>Aksi</th></tr></thead>
+          <tbody id="prs-table"></tbody>
+        </table>
+      </div>
+    </div>
+    <div id="panel-profil" class="admin-panel">
+      <div class="profile-card">
+        <div class="profile-grid">
+          <div class="profile-preview">
+            <img id="prs-preview-logo" src="https://jdih.kpu.go.id/assets/img/logo-background-kpu.png" alt="Preview">
+            <b>Preview Profil</b>
+          </div>
+          <div>
+            <label class="pras-label-form">Logo URL Satker</label>
+            <input id="prs-profile-logo" class="input" placeholder="https://...logo.png">
+            <label class="pras-label-form">Nama Satker</label>
+            <input id="prs-profile-nama" class="input" placeholder="Nama satuan kerja">
+            <label class="pras-label-form">Alamat Satker</label>
+            <textarea id="prs-profile-alamat" class="textarea" placeholder="Alamat lengkap satuan kerja"></textarea>
+            <div class="modal-actions">
+              <button class="btn-maroon" onclick="PRS.saveProfile()">Simpan Profil</button>
+              <button class="btn-light" onclick="PRS.applyProfileForm()">Refresh Preview</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="pras-footer">
+  <img id="prs-footer-logo" src="https://jdih.kpu.go.id/assets/img/logo-background-kpu.png" alt="Logo">
+  <h3 id="prs-footer-name">KPU Kabupaten Tanjung Jabung Timur</h3>
+  <p id="prs-footer-addr">Komplek Perkantoran Bukit Menderang, Kelurahan Rano, Kecamatan Muara Sabak Barat, Kabupaten Tanjung Jabung Timur, Provinsi Jambi 36761</p>
+  <div class="pras-line"></div>
+  <div class="pras-copy">© 2026 PRASASTI KPU Tanjung Jabung Timur · All Rights Reserved.</div>
+</footer>
+</div>
+
+<!-- MODAL: Akses Terbatas -->
+<div id="prs-access-modal" class="pras-modal">
+  <div class="pras-box">
+    <h3>Akses Terbatas</h3>
+    <p>Layanan Internal KPU dan Eksternal hanya dapat dibuka dengan password pegawai.</p>
+    <div class="access-note"><i data-lucide="lock" style="width:14px;height:14px;display:inline"></i> Masukkan password akses pegawai untuk melanjutkan.</div>
+    <input id="prs-access-pass" class="input" type="password" placeholder="Password akses" onkeydown="if(event.key==='Enter') PRS.submitAccessPassword()">
+    <div class="modal-actions">
+      <button class="btn-maroon" onclick="PRS.submitAccessPassword()">Masuk</button>
+      <button class="btn-light" onclick="PRS.closeAccessModal()">Batal</button>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL: Login Admin -->
+<div id="prs-admin-modal" class="pras-modal">
+  <div class="pras-box">
+    <h3>Login Admin</h3>
+    <p>Halaman ini hanya untuk pengelola PRASASTI.</p>
+    <input id="prs-admin-user" class="input" placeholder="Username admin" onkeydown="if(event.key==='Enter') PRS.loginAdmin()">
+    <input id="prs-admin-pass" class="input" type="password" placeholder="Password admin" onkeydown="if(event.key==='Enter') PRS.loginAdmin()">
+    <div class="modal-actions">
+      <button class="btn-maroon" onclick="PRS.loginAdmin()">Masuk</button>
+      <button class="btn-light" onclick="PRS.closeAdminLogin()">Batal</button>
+    </div>
+    <div class="admin-link-note">Akses admin: tambahkan <b>#admin</b> di belakang URL portal.</div>
+  </div>
+</div>
+
+<!-- MODAL: Tambah/Edit Layanan -->
+<div id="prs-app-modal" class="pras-modal">
+  <div class="pras-box">
+    <h3 id="prs-modal-title">Tambah Layanan</h3>
+    <p>Isi data layanan digital yang akan ditampilkan.</p>
+    <input id="prs-id" type="hidden">
+    <div class="form-grid">
+      <div><label class="pras-label-form">Nama Layanan *</label><input id="prs-nama" class="input" placeholder="Nama layanan"></div>
+      <div><label class="pras-label-form">Kategori *</label>
+        <select id="prs-kategori" class="select">
+          <option>Publik</option><option>Internal KPU</option><option>Eksternal</option>
+        </select>
+      </div>
+    </div>
+    <div class="form-grid">
+      <div><label class="pras-label-form">Status</label>
+        <select id="prs-status" class="select"><option value="AKTIF">AKTIF</option><option value="NONAKTIF">NONAKTIF</option></select>
+      </div>
+      <div><label class="pras-label-form">Logo / Icon URL</label><input id="prs-icon-url" class="input" placeholder="https://...icon.png"></div>
+    </div>
+    <label class="pras-label-form">URL Layanan *</label>
+    <input id="prs-url" class="input" placeholder="https://...">
+    <label class="pras-label-form">Deskripsi Singkat *</label>
+    <textarea id="prs-deskripsi" class="textarea" placeholder="Deskripsi singkat layanan..."></textarea>
+    <div class="modal-actions">
+      <button class="btn-maroon" onclick="PRS.save()">Simpan</button>
+      <button class="btn-light" onclick="PRS.closeModal()">Batal</button>
+    </div>
+  </div>
+</div>
+
+<!-- Toast Notification -->
+<div id="prs-toast" class="toast"></div>
+
+<!-- ===== SCRIPT ===== -->
+<script>
+const PRS = (() => {
+  /* ============================================================
+     KONFIGURASI — WAJIB DIISI
+     ============================================================ */
+  const GAS_WEB_APP_URL   = 'PASTE_URL_WEB_APP_GAS_DI_SINI';  // ← Ganti dengan URL Web App GAS Anda
+  const ADMIN_TOKEN       = 'GANTI_TOKEN_RAHASIA_KUAT_INI';    // ← Harus sama dengan di GAS
+  const ACCESS_PASSWORD   = 'kputjt2026';                      // ← Password untuk layanan terbatas
+  const ADMIN_USERNAME    = 'admin';                           // ← Username admin
+  const ADMIN_PASSWORD    = 'admin123';                        // ← Password admin (ganti!)
+
+  /* ============================================================
+     DATA DEFAULT
+     ============================================================ */
+  const DEFAULT_PROFILE = {
+    logo_url     : 'https://jdih.kpu.go.id/assets/img/logo-background-kpu.png',
+    nama_satker  : 'KPU Kabupaten Tanjung Jabung Timur',
+    alamat_satker: 'Komplek Perkantoran Bukit Menderang, Kelurahan Rano, Kecamatan Muara Sabak Barat, Kabupaten Tanjung Jabung Timur, Provinsi Jambi 36761'
+  };
+
+  const FALLBACK_DATA = [
+    {"id":"1","nama":"Website Resmi KPU","kategori":"Publik","url":"https://kab-tanjungjabungtimur.kpu.go.id/","status":"AKTIF","icon_url":"https://jdih.kpu.go.id/assets/img/logo-background-kpu.png","deskripsi":"Website resmi KPU Kabupaten Tanjung Jabung Timur."},
+    {"id":"2","nama":"E-PPID","kategori":"Publik","url":"https://tanjabtimkabppid.kpu.go.id/","status":"AKTIF","icon_url":"https://jdih.kpu.go.id/assets/img/logo-background-kpu.png","deskripsi":"Layanan permohonan informasi publik secara online."},
+    {"id":"3","nama":"JDIH","kategori":"Publik","url":"https://jdih.kpu.go.id/jambi/tanjabtim","status":"AKTIF","icon_url":"https://jdih.kpu.go.id/assets/img/logo-background-kpu.png","deskripsi":"Jaringan dokumentasi dan informasi hukum KPU."},
+    {"id":"4","nama":"Cek DPT Online","kategori":"Publik","url":"https://cekdptonline.kpu.go.id/","status":"AKTIF","icon_url":"https://jdih.kpu.go.id/assets/img/logo-background-kpu.png","deskripsi":"Layanan pengecekan data pemilih tetap secara online."},
+    {"id":"5","nama":"SIPOL","kategori":"Internal KPU","url":"https://sipol.kpu.go.id/","status":"AKTIF","icon_url":"https://jdih.kpu.go.id/assets/img/logo-background-kpu.png","deskripsi":"Sistem Informasi Partai Politik."},
+    {"id":"6","nama":"SIDALIH","kategori":"Internal KPU","url":"https://tanjabtimkab.kpu.go.id/login","status":"AKTIF","icon_url":"https://jdih.kpu.go.id/assets/img/logo-background-kpu.png","deskripsi":"Sistem Informasi Data Pemilih."},
+    {"id":"7","nama":"SAKTI","kategori":"Eksternal","url":"https://sakti.kemenkeu.go.id/","status":"AKTIF","icon_url":"https://jdih.kpu.go.id/assets/img/logo-background-kpu.png","deskripsi":"Sistem Aplikasi Keuangan Tingkat Instansi."},
+    {"id":"8","nama":"SRIKANDI","kategori":"Eksternal","url":"https://srikandi.arsip.go.id/","status":"AKTIF","icon_url":"https://jdih.kpu.go.id/assets/img/logo-background-kpu.png","deskripsi":"Sistem Informasi Kearsipan Dinamis Terintegrasi."}
+  ];
+
+  const CATEGORIES = ['Semua','Publik','Internal KPU','Eksternal'];
+
+  let apps = [], profile = {...DEFAULT_PROFILE};
+  let currentCat = 'Semua';
+  let accessGranted  = sessionStorage.getItem('prs_access') === 'true';
+  let adminLoggedIn  = sessionStorage.getItem('prs_admin')  === 'true';
+
+  /* ============================================================
+     UTILS
+     ============================================================ */
+  function esc(s){return String(s??'').replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#039;'}[m]));}
+  function isReady(){return GAS_WEB_APP_URL && !GAS_WEB_APP_URL.includes('PASTE_URL');}
+
+  function toast(msg, type='', dur=3200){
+    const t=document.getElementById('prs-toast');
+    t.textContent=msg; t.className='toast show '+(type||'');
+    setTimeout(()=>{t.className='toast';},dur);
+  }
+
+  /* JSONP call ke GAS */
+  function jsonp(params={}){
+    return new Promise((resolve,reject)=>{
+      if(!isReady()) return reject(new Error('Backend belum dikonfigurasi. Isi GAS_WEB_APP_URL.'));
+      const cb='prs_cb_'+Date.now()+'_'+Math.floor(Math.random()*9999);
+      params.callback=cb;
+      const q=Object.keys(params).map(k=>encodeURIComponent(k)+'='+encodeURIComponent(params[k]??'')).join('&');
+      const sc=document.createElement('script'); sc.src=GAS_WEB_APP_URL+'?'+q;
+      const timer=setTimeout(()=>{cleanup();reject(new Error('Timeout: backend tidak merespon dalam 15 detik.'));},15000);
+      function cleanup(){clearTimeout(timer);delete window[cb];sc.parentNode&&sc.parentNode.removeChild(sc);}
+      window[cb]=(data)=>{cleanup();resolve(data);};
+      sc.onerror=()=>{cleanup();reject(new Error('Gagal menghubungi backend GAS. Cek URL & deployment.'));};
+      document.body.appendChild(sc);
+    });
+  }
+
+  /* ============================================================
+     LOAD DATA
+     ============================================================ */
+  async function loadAll(){
+    await Promise.all([loadProfile(), loadApps()]);
+    if(location.hash==='#admin') openAdminLoginOrPanel();
+  }
+
+  async function loadApps(){
+    document.getElementById('prs-loading').classList.remove('hidden');
+    document.getElementById('prs-grid').classList.add('hidden');
+    try{
+      const res=await jsonp({action:'list'});
+      if(res.status!=='success') throw new Error(res.message||'Gagal memuat data.');
+      apps=res.data||[];
+    }catch(e){
+      console.warn('[PRASASTI]',e.message);
+      apps=FALLBACK_DATA;
+      if(!isReady()) toast('Backend belum dikonfigurasi. Menampilkan data demo.','');
+      else toast('Gagal memuat dari backend: '+e.message+'. Data demo ditampilkan.','error');
+    }
+    document.getElementById('prs-loading').classList.add('hidden');
+    document.getElementById('prs-grid').classList.remove('hidden');
+    renderApps(); renderTable(); renderStats();
+  }
+
+  async function loadProfile(){
+    try{
+      const res=await jsonp({action:'getProfile'});
+      if(res.status==='success' && res.data) profile={...DEFAULT_PROFILE,...res.data};
+    }catch(e){profile={...DEFAULT_PROFILE};}
+    applyProfile(); fillProfileForm();
+  }
+
+  /* ============================================================
+     PROFIL
+     ============================================================ */
+  function applyProfile(){
+    const logo = profile.logo_url||DEFAULT_PROFILE.logo_url;
+    const name = profile.nama_satker||DEFAULT_PROFILE.nama_satker;
+    const addr = profile.alamat_satker||DEFAULT_PROFILE.alamat_satker;
+    document.getElementById('prs-brand-logo').src=logo;
+    document.getElementById('prs-footer-logo').src=logo;
+    document.getElementById('prs-preview-logo').src=logo;
+    document.getElementById('prs-brand-name').innerHTML=esc(name).replace('Kabupaten','Kabupaten<br>');
+    document.getElementById('prs-footer-name').textContent=name;
+    document.getElementById('prs-footer-addr').textContent=addr;
+  }
+  function fillProfileForm(){
+    document.getElementById('prs-profile-logo').value  = profile.logo_url||'';
+    document.getElementById('prs-profile-nama').value  = profile.nama_satker||'';
+    document.getElementById('prs-profile-alamat').value= profile.alamat_satker||'';
+  }
+  function applyProfileForm(){
+    profile.logo_url      = document.getElementById('prs-profile-logo').value.trim()||DEFAULT_PROFILE.logo_url;
+    profile.nama_satker   = document.getElementById('prs-profile-nama').value.trim()||DEFAULT_PROFILE.nama_satker;
+    profile.alamat_satker = document.getElementById('prs-profile-alamat').value.trim()||DEFAULT_PROFILE.alamat_satker;
+    applyProfile();
+    document.getElementById('prs-preview-logo').src=profile.logo_url;
+  }
+  async function saveProfile(){
+    if(!adminLoggedIn){toast('Hanya admin yang dapat menyimpan profil.','error');return;}
+    applyProfileForm();
+    try{
+      const res=await jsonp({action:'saveProfile',token:ADMIN_TOKEN,data:JSON.stringify(profile)});
+      if(res.status!=='success') throw new Error(res.message||'Gagal menyimpan profil.');
+      toast('Profil satker berhasil disimpan!','success');
+    }catch(e){toast(e.message,'error');}
+  }
+
+  /* ============================================================
+     RENDER
+     ============================================================ */
+  function renderStats(){
+    const total  = apps.length;
+    const aktif  = apps.filter(a=>String(a.status).toUpperCase()==='AKTIF').length;
+    const publik = apps.filter(a=>a.kategori==='Publik').length;
+    document.getElementById('prs-stats').innerHTML=`
+      <div class="pras-stat"><span>${total}</span><small>Total Layanan</small></div>
+      <div class="pras-stat"><span>${aktif}</span><small>Aktif</small></div>
+      <div class="pras-stat"><span>${total-aktif}</span><small>Nonaktif</small></div>
+      <div class="pras-stat"><span>${publik}</span><small>Publik</small></div>
+    `;
+  }
+
+  function renderCats(){
+    document.getElementById('prs-cats').innerHTML=CATEGORIES.map(c=>`
+      <button class="pras-cat ${c===currentCat?'active':''}" onclick="PRS.setCategory('${c}')">${c}</button>
+    `).join('');
+  }
+
+  function renderApps(){
+    const q=(document.getElementById('prs-search')?.value||'').toLowerCase();
+    const filtered=apps.filter(a=>
+      (currentCat==='Semua'||a.kategori===currentCat)&&
+      (String(a.nama).toLowerCase().includes(q)||
+       String(a.deskripsi).toLowerCase().includes(q)||
+       String(a.status).toLowerCase().includes(q))
+    );
+    document.getElementById('prs-count').textContent=`${filtered.length} layanan ditampilkan`;
+    const terbatasSet = new Set(['Internal KPU','Eksternal']);
+    document.getElementById('prs-grid').innerHTML=filtered.map(a=>{
+      const aktif    = String(a.status).toUpperCase()==='AKTIF';
+      const terbatas = terbatasSet.has(a.kategori);
+      const label    = terbatas
+        ? `<span class="pras-label"><i data-lucide="lock"></i>Terbatas</span>`
+        : `<span class="pras-label"><i data-lucide="unlock"></i>Publik</span>`;
+      return `<article class="pras-card">
+        <div class="pras-icon"><img src="${esc(a.icon_url||DEFAULT_PROFILE.logo_url)}" alt="${esc(a.nama)}" onerror="this.src='${DEFAULT_PROFILE.logo_url}'"></div>
+        <div class="pras-labels">${label}<span class="pras-status ${aktif?'status-aktif':'status-nonaktif'}">${esc(a.status)}</span></div>
+        <h4>${esc(a.nama)}</h4>
+        <p>${esc(a.deskripsi)}</p>
+        <button class="open-btn ${aktif?'':'disabled'}" onclick="PRS.openService('${encodeURIComponent(a.url||'#')}','${esc(a.kategori)}','${esc(a.status)}')">
+          ${aktif?'<i data-lucide="external-link" style="width:13px;height:13px;display:inline-block;vertical-align:middle;margin-right:5px"></i>Buka Layanan':'Belum Aktif'}
+        </button>
+      </article>`;
+    }).join('');
+    document.getElementById('prs-empty').classList.toggle('hidden', filtered.length!==0);
+    if(window.lucide) lucide.createIcons();
+  }
+
+  function renderTable(){
+    const tbody=document.getElementById('prs-table');
+    if(!tbody) return;
+    tbody.innerHTML=apps.map(a=>`
+      <tr>
+        <td class="name">${esc(a.nama)}</td>
+        <td>${esc(a.kategori)}</td>
+        <td><span class="pras-status ${String(a.status).toUpperCase()==='AKTIF'?'status-aktif':'status-nonaktif'}">${esc(a.status)}</span></td>
+        <td style="max-width:200px;word-break:break-all;color:#64748b;font-size:11px">${esc(a.icon_url||'-')}</td>
+        <td style="max-width:200px;word-break:break-all;color:#64748b;font-size:11px">${esc(a.url)}</td>
+        <td style="white-space:nowrap">
+          <button class="small-btn edit" onclick="PRS.edit('${a.id}')">Edit</button>
+          <button class="small-btn delete" onclick="PRS.remove('${a.id}')">Hapus</button>
+        </td>
+      </tr>
+    `).join('');
+  }
+
+  /* ============================================================
+     AKSES LAYANAN
+     ============================================================ */
+  function openService(encodedUrl, cat, status){
+    const url=decodeURIComponent(encodedUrl);
+    if(String(status).toUpperCase()!=='AKTIF'){toast('Layanan ini belum aktif.','error');return;}
+    if(!url||url==='#'){toast('Link layanan belum tersedia.','error');return;}
+    const terbatas=new Set(['Internal KPU','Eksternal']).has(cat);
+    if(!terbatas||accessGranted||adminLoggedIn){ window.open(url,'_blank'); }
+    else{
+      sessionStorage.setItem('prs_pending_url',url);
+      document.getElementById('prs-access-modal').classList.add('active');
+      setTimeout(()=>document.getElementById('prs-access-pass')?.focus(),100);
+    }
+  }
+  function submitAccessPassword(){
+    const p=document.getElementById('prs-access-pass').value.trim();
+    if(p===ACCESS_PASSWORD){
+      sessionStorage.setItem('prs_access','true'); accessGranted=true;
+      closeAccessModal();
+      const pending=sessionStorage.getItem('prs_pending_url');
+      if(pending){sessionStorage.removeItem('prs_pending_url');window.open(pending,'_blank');}
+    }else{toast('Password salah. Coba lagi.','error');}
+  }
+  function closeAccessModal(){
+    document.getElementById('prs-access-modal').classList.remove('active');
+    document.getElementById('prs-access-pass').value='';
+  }
+
+  /* ============================================================
+     ADMIN AUTH
+     ============================================================ */
+  function openAdminLoginOrPanel(){
+    if(adminLoggedIn) showAdmin();
+    else{
+      document.getElementById('prs-admin-modal').classList.add('active');
+      setTimeout(()=>document.getElementById('prs-admin-user')?.focus(),100);
+    }
+  }
+  function loginAdmin(){
+    const u=document.getElementById('prs-admin-user').value.trim();
+    const p=document.getElementById('prs-admin-pass').value.trim();
+    if(u===ADMIN_USERNAME&&p===ADMIN_PASSWORD){
+      sessionStorage.setItem('prs_admin','true'); adminLoggedIn=true;
+      closeAdminLogin(); showAdmin(); toast('Login admin berhasil!','success');
+    }else{toast('Username atau password salah.','error');}
+  }
+  function closeAdminLogin(){document.getElementById('prs-admin-modal').classList.remove('active');}
+  function adminLogout(){
+    sessionStorage.removeItem('prs_admin'); adminLoggedIn=false;
+    showPublic(); toast('Admin telah keluar.','');
+  }
+
+  /* ============================================================
+     CRUD LAYANAN
+     ============================================================ */
+  async function save(){
+    if(!adminLoggedIn){toast('Hanya admin yang dapat menyimpan data.','error');return;}
+    const payload={
+      id       : document.getElementById('prs-id').value,
+      nama     : document.getElementById('prs-nama').value.trim(),
+      kategori : document.getElementById('prs-kategori').value,
+      url      : document.getElementById('prs-url').value.trim(),
+      status   : document.getElementById('prs-status').value,
+      icon_url : document.getElementById('prs-icon-url').value.trim()||DEFAULT_PROFILE.logo_url,
+      deskripsi: document.getElementById('prs-deskripsi').value.trim()
+    };
+    if(!payload.nama||!payload.url||!payload.deskripsi){toast('Nama, URL, dan deskripsi wajib diisi.','error');return;}
+    try{
+      const res=await jsonp({action:'save',token:ADMIN_TOKEN,data:JSON.stringify(payload)});
+      if(res.status!=='success') throw new Error(res.message||'Gagal menyimpan.');
+      closeModal(); await loadApps(); toast('Data layanan berhasil disimpan!','success');
+    }catch(e){toast(e.message,'error');}
+  }
+
+  async function remove(id){
+    if(!adminLoggedIn){toast('Hanya admin yang dapat menghapus data.','error');return;}
+    const item=apps.find(a=>String(a.id)===String(id));
+    if(!item) return;
+    if(!confirm(`Hapus layanan "${item.nama}"?`)) return;
+    try{
+      const res=await jsonp({action:'delete',token:ADMIN_TOKEN,id});
+      if(res.status!=='success') throw new Error(res.message||'Gagal menghapus.');
+      await loadApps(); toast('Layanan berhasil dihapus.','success');
+    }catch(e){toast(e.message,'error');}
+  }
+
+  function edit(id){
+    if(!adminLoggedIn){toast('Hanya admin yang dapat mengubah data.','error');return;}
+    const a=apps.find(x=>String(x.id)===String(id));
+    if(!a) return;
+    document.getElementById('prs-modal-title').textContent='Edit Layanan';
+    document.getElementById('prs-id').value        = a.id||'';
+    document.getElementById('prs-nama').value      = a.nama||'';
+    document.getElementById('prs-kategori').value  = a.kategori||'Publik';
+    document.getElementById('prs-url').value       = a.url||'';
+    document.getElementById('prs-status').value    = a.status||'AKTIF';
+    document.getElementById('prs-icon-url').value  = a.icon_url||'';
+    document.getElementById('prs-deskripsi').value = a.deskripsi||'';
+    document.getElementById('prs-app-modal').classList.add('active');
+  }
+
+  function openModal(){
+    if(!adminLoggedIn){openAdminLoginOrPanel();return;}
+    document.getElementById('prs-modal-title').textContent='Tambah Layanan';
+    ['id','nama','url','deskripsi','icon-url'].forEach(x=>document.getElementById('prs-'+x).value='');
+    document.getElementById('prs-kategori').value='Publik';
+    document.getElementById('prs-status').value='AKTIF';
+    document.getElementById('prs-app-modal').classList.add('active');
+    setTimeout(()=>document.getElementById('prs-nama')?.focus(),100);
+  }
+  function closeModal(){document.getElementById('prs-app-modal').classList.remove('active');}
+
+  /* ============================================================
+     UI HELPERS
+     ============================================================ */
+  function showAdminTab(tab){
+    document.getElementById('tab-layanan').classList.toggle('active',tab==='layanan');
+    document.getElementById('tab-profil').classList.toggle('active',tab==='profil');
+    document.getElementById('panel-layanan').classList.toggle('active',tab==='layanan');
+    document.getElementById('panel-profil').classList.toggle('active',tab==='profil');
+  }
+  function showAdmin(){
+    document.getElementById('prs-public').style.display='none';
+    document.getElementById('prs-admin').style.display='block';
+    renderTable();
+  }
+  function showPublic(){
+    document.getElementById('prs-admin').style.display='none';
+    document.getElementById('prs-public').style.display='block';
+    if(location.hash==='#admin') history.replaceState(null,'',location.pathname+location.search);
+    renderApps();
+  }
+  function setCategory(c){currentCat=c; renderCats(); renderApps();}
+  function resetSearch(){document.getElementById('prs-search').value=''; currentCat='Semua'; renderCats(); renderApps();}
+
+  /* Tutup modal saat klik backdrop */
+  document.addEventListener('click',e=>{
+    if(e.target.classList.contains('pras-modal')) {
+      e.target.classList.remove('active');
+      document.getElementById('prs-access-pass').value='';
+    }
+  });
+
+  /* ============================================================
+     INIT
+     ============================================================ */
+  function init(){
+    renderCats();
+    loadAll();
+    if(window.lucide) lucide.createIcons();
+    window.addEventListener('hashchange',()=>{
+      if(location.hash==='#admin') openAdminLoginOrPanel();
+    });
+  }
+
+  return {
+    init, renderApps, setCategory, resetSearch, openService,
+    submitAccessPassword, closeAccessModal,
+    loginAdmin, closeAdminLogin, adminLogout,
+    showAdmin, showPublic, openModal, closeModal,
+    save, edit, remove, showAdminTab,
+    saveProfile, applyProfileForm
+  };
+})();
+
+PRS.init();
+</script>
